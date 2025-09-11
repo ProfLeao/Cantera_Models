@@ -1,0 +1,28 @@
+[
+    {
+        "fuel":{
+            "Phase1":[
+                {"Comp1" : 1},
+                {"Comp2" : 1},
+                {"Comp3" : 1},
+                {"ReactionMechanism": "RM_PATH"}
+            ],
+            "Phase2":[
+                {"Comp1" : 1,
+                {"Comp2" : 1,
+                {"Comp3" : 1
+                {"ReactionMechanism": "RM_PATH"}
+            ]
+        },
+        "oxidizer":{
+            "Phase1":[
+                {"Comp1" : 1},
+                {"Comp2" : 1},
+                {"Comp3" : 1},
+                {"ReactionMechanism": "RM_PATH"}
+            ]
+        },
+        "thermic_data": {"p":1, "T":1},
+        "numeric_control": {"STEPS": 50}
+    }
+]

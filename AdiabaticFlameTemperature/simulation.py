@@ -1,19 +1,37 @@
 import cantera as ct
 import numpy as np
 
-def simulation(fH2, fcoal, phi_ar=1.08):
-    ######## Setup de parâmetros básicos ########
-    p = ct.one_atm  # Pressão
-    T0 = 1473.15    # Temperatura dos gases
-    npoints = 50     # Número de pontos de precisão
-
-    # Composições de referência
-    ar_str = 'O2:1.0, N2:3.76'
-    gas_str = f"H2:{fH2}"
-    carvao_str = f"CHAR:{fcoal}" # Fase sólida
+def adiabatic_flame_temperature(
+        pressure: float,
+        temperature: float,
+        oxidizer: dict,
+        fuel: dict, 
+        sim_precision = 50
+        is_air = True,
+        phi_air = 1.08
+):
+    """
+        Documentation
+    """
 
     ######## Setup Cantera ########
-    # Fases da mistura
+    # Phases
+    fuel_phases = []
+    for ph in fuel.keys():
+        fuel_phases.append(
+            ct.Solution(fuel[ph][1].value())
+        )
+        fuel_phases[-1].X = fuel[ph][0]
+    
+    oxidizer_phases = []
+    for ph in oxidizer.keys():
+        oxidizer_phases.append(
+            ct.Solution(oxidizer[ph][1].value())
+        )
+        oxidizer_phases[-1].X = fuel[ph][0]
+
+
+
     gas = ct.Solution('gri30.yaml')     # Fase gasosa
     carvao = ct.Solution('Hashemi.yaml')   # Fase sólida
 
@@ -23,20 +41,20 @@ def simulation(fH2, fcoal, phi_ar=1.08):
 
     # Aplicação do equivalence ratio na fase gasosa
     gas.set_equivalence_ratio(
-        phi = phi_ar,
+        phi = phi_air,
         fuel = gas_str, 
         oxidizer = ar_str,
         basis = 'mole'
     )
     carvao.set_equivalence_ratio(
-        phi = phi_ar,
+        phi = phi_air,
         fuel = carvao_str, 
         oxidizer = ar_str,
         basis = 'mole'
     )
 
     # Mistura das fases
-    mix_fases = [(gas, fH2 + phi_ar), (carvao, fcoal)]
+    mix_fases = [(gas, fH2 + phi_air), (carvao, fcoal)]
     mix = ct.Mixture(mix_fases)
 
     # Arrays para armazenamento de dados
@@ -47,12 +65,12 @@ def simulation(fH2, fcoal, phi_ar=1.08):
     max_T = 0
     for i in range(npoints):
         gas.set_equivalence_ratio(
-            phi_ar, 
+            phi_air, 
             gas_str, 
             ar_str
         )
         carvao.set_equivalence_ratio(
-            phi_ar, 
+            phi_air, 
             carvao_str, 
             ar_str
         )
