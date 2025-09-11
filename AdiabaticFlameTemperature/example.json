@@ -8,9 +8,11 @@
                 {"ReactionMechanism": "RM_PATH"}
             ],
             "Phase2":[
-                {"Comp1" : 1,
-                {"Comp2" : 1,
-                {"Comp3" : 1
+                {
+                    "Comp1" : 1,
+                    "Comp2" : 1,
+                    "Comp3" : 1
+                },
                 {"ReactionMechanism": "RM_PATH"}
             ]
         },
